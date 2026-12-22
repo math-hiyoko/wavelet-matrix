@@ -14,17 +14,18 @@ def random_data(size: int, max_bit: int):
 
 
 @pytest.fixture
-def random_wavelet_matrix(random_data: list[int]) -> WaveletMatrix:
+def random_wavelet_matrix(random_data: list[int], on_disk: bool) -> WaveletMatrix:
     """Helper function to create a WaveletMatrix with random data"""
-    return WaveletMatrix(random_data)
+    return WaveletMatrix(random_data, on_disk=on_disk)
 
 
 @pytest.mark.parametrize("size", [500, 10000, 200000])
 @pytest.mark.parametrize("max_bit", [8, 32, 128])
+@pytest.mark.parametrize("on_disk", [False, True], ids=["memory", "disk"])
 class BenchWaveletMatrix:
-    def bench_construction(self, benchmark, random_data):
+    def bench_construction(self, benchmark, random_data, on_disk):
         """Benchmark WaveletMatrix construction"""
-        benchmark(WaveletMatrix, random_data)
+        benchmark(WaveletMatrix, random_data, on_disk=on_disk)
 
     def bench_values(self, benchmark, random_wavelet_matrix):
         """Benchmark WaveletMatrix values retrieval"""

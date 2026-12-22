@@ -17,7 +17,7 @@ def random_data(size: int, max_bit: int):
 @pytest.fixture
 def random_dynamic_wavelet_matrix(random_data: list[int], max_bit: int) -> DynamicWaveletMatrix:
     """Helper function to create a DynamicWaveletMatrix with random data"""
-    return DynamicWaveletMatrix(random_data, max_bit)
+    return DynamicWaveletMatrix(random_data, max_bit=max_bit)
 
 
 @pytest.mark.parametrize("size", [500, 10000, 200000])
@@ -25,7 +25,7 @@ def random_dynamic_wavelet_matrix(random_data: list[int], max_bit: int) -> Dynam
 class BenchDynamicWaveletMatrix:
     def bench_dynamic_construction(self, benchmark, random_data, max_bit):
         """Benchmark DynamicWaveletMatrix construction"""
-        benchmark(DynamicWaveletMatrix, random_data, max_bit)
+        benchmark(DynamicWaveletMatrix, random_data, max_bit=max_bit)
 
     def bench_dynamic_values(self, benchmark, random_dynamic_wavelet_matrix):
         """Benchmark DynamicWaveletMatrix values retrieval"""

@@ -5,7 +5,7 @@ __all__ = ["WaveletMatrix", "DynamicWaveletMatrix"]
 
 @final
 class WaveletMatrix:
-    def __new__(cls, /, data: Iterable[SupportsIndex], on_disk: bool = False) -> Self:
+    def __new__(cls, /, data: Iterable[SupportsIndex], *, on_disk: bool = False) -> Self:
         """Build a matrix from non-negative integers by iterating over data twice."""
     @overload
     def __getitem__(self, index: SupportsIndex, /) -> int: ...
@@ -41,7 +41,7 @@ class WaveletMatrix:
 @final
 class DynamicWaveletMatrix:
     def __new__(
-        cls, /, data: Iterable[SupportsIndex], max_bit: SupportsIndex | None = None
+        cls, /, data: Iterable[SupportsIndex], *, max_bit: SupportsIndex | None = None
     ) -> Self:
         """Build a dynamic matrix from an iterable of non-negative integers."""
     @overload

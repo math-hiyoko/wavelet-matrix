@@ -42,7 +42,7 @@ wm = WaveletMatrix(data)
 ```  
 
 WaveletMatrix also supports disk-backed storage for large static sequences.  
-Set `on_disk=True` to keep its internal data on disk instead of holding it all in memory.  
+Pass the keyword-only option `on_disk=True` to keep its internal data on disk.
 ```python
 wm = WaveletMatrix(data, on_disk=True)
 ```
@@ -115,6 +115,8 @@ DynamicWaveletMatrix supports mutable sequences with insert/remove/update.
 ### Trade-off:
 - Higher overhead
 - Values must fit within max_bit
+
+Pass the keyword-only option `max_bit` to set the bit width.
 
 ```python
 from wavelet_matrix import DynamicWaveletMatrix

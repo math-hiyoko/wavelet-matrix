@@ -28,6 +28,11 @@ def wm_large():
     )
 
 
+def test_max_bit_is_keyword_only() -> None:
+    with pytest.raises(TypeError, match="positional argument"):
+        DynamicWaveletMatrix([1], 4)  # type: ignore[call-arg]
+
+
 def test_empty():
     """Test DynamicWaveletMatrix with empty data"""
     wv_empty = DynamicWaveletMatrix([])

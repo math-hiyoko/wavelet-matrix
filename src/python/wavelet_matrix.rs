@@ -7,7 +7,7 @@ use num_traits::Zero;
 use pyo3::{
     exceptions::{PyIndexError, PyOSError, PyOverflowError, PyTypeError, PyValueError},
     prelude::*,
-    types::{PyAny, PyDict, PyInt, PyList, PySlice, PySliceIndices},
+    types::{PyAny, PyDict, PyInt, PyList, PySlice, slice::PySliceIndices},
 };
 use tempfile::tempfile;
 
@@ -55,7 +55,7 @@ enum WaveletMatrixEnum {
 /// from wavelet_matrix import WaveletMatrix
 /// wm = WaveletMatrix([5, 4, 5, 5, 2, 1, 5, 6, 1, 3, 5, 0], on_disk=False)  # in-memory
 /// ```
-#[pyclass(name = "WaveletMatrix", skip_from_py_object)]
+#[pyclass(name = "WaveletMatrix")]
 pub(crate) struct PyWaveletMatrix {
     inner: WaveletMatrixEnum,
 }
@@ -64,7 +64,7 @@ pub(crate) struct PyWaveletMatrix {
 impl PyWaveletMatrix {
     /// Creates a new Wavelet Matrix from the given list or tuple of integers.
     #[new]
-    #[pyo3(signature = (data, on_disk=false))]
+    #[pyo3(signature = (data, *, on_disk=false))]
     fn new(data: &Bound<'_, PyAny>, on_disk: bool) -> PyResult<Self> {
         let (len, max_value) =
             data.try_iter()?

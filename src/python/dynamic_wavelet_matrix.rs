@@ -3,7 +3,7 @@ use num_traits::ToPrimitive;
 use pyo3::{
     exceptions::{PyIndexError, PyOverflowError, PyTypeError, PyValueError},
     prelude::*,
-    types::{PyDict, PyInt, PyList, PySlice, PySliceIndices},
+    types::{PyDict, PyInt, PyList, PySlice, slice::PySliceIndices},
 };
 
 use crate::{
@@ -39,7 +39,7 @@ enum DynamicWaveletMatrixEnum {
 /// dwm = DynamicWaveletMatrix([5, 4, 5, 5, 2, 1, 5, 6, 1, 3, 5, 0], max_bit=4)
 /// ```
 #[derive(Clone)]
-#[pyclass(name = "DynamicWaveletMatrix", skip_from_py_object)]
+#[pyclass(name = "DynamicWaveletMatrix")]
 pub(crate) struct PyDynamicWaveletMatrix {
     inner: DynamicWaveletMatrixEnum,
 }
@@ -48,7 +48,7 @@ pub(crate) struct PyDynamicWaveletMatrix {
 impl PyDynamicWaveletMatrix {
     /// Creates a new Wavelet Matrix from the given list or tuple of integers.
     #[new]
-    #[pyo3(signature = (data, max_bit=None))]
+    #[pyo3(signature = (data, *, max_bit=None))]
     fn new(py: Python<'_>, data: &Bound<'_, PyAny>, max_bit: Option<usize>) -> PyResult<Self> {
         let values: Vec<BigUint> = data
             .try_iter()?
